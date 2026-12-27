@@ -6,7 +6,8 @@ import {Admin} from "@/lib/models/Admin";
 import {mongooseConnect} from '@/lib/mongoose';
 
 async function isAdminEmail(email) {
-  mongooseConnect();
+  if (!email) return false;
+  await mongooseConnect();
   return !! (await Admin.findOne({email}));
 }
 
